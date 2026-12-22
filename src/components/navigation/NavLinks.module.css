@@ -1,0 +1,73 @@
+.listDesktop {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.linkDesktop {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  border-radius: var(--radius-xs);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.linkDesktop:hover {
+  color: var(--ink);
+}
+
+.linkDesktop[aria-current='location'] {
+  color: var(--ink);
+}
+
+.linkDesktop::after {
+  content: '';
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.12rem;
+  height: 1px;
+  background-color: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.linkDesktop[aria-current='location']::after {
+  transform: scaleX(1);
+}
+
+.listMobile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.linkMobile {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--ink-muted);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    padding-left var(--duration-base) var(--ease-editorial);
+}
+
+.linkMobile:hover,
+.linkMobile[aria-current='location'] {
+  color: var(--ink);
+  padding-left: 0.35rem;
+}
+
+.mobileIndex {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-faint);
+}

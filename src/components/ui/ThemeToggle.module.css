@@ -1,0 +1,30 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  color: var(--ink-muted);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.toggle:hover {
+  color: var(--ink);
+  border-color: var(--border);
+  background-color: var(--bg-subtle);
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.toggle:active .icon {
+  transform: scale(0.9);
+}
